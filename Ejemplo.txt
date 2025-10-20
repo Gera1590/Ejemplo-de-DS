@@ -1,0 +1,16 @@
+# Se dibuja el histograma
+plt.hist(credit['loan_amnt'], alpha=0.3, density=True)
+plt.title('Distribución observada vs. normal')
+
+# Se dibuja el gráfico de densidad (KDE)
+sns.kdeplot(x=credit['loan_amnt'], label='Distribución suavizada (KDE)')
+
+
+# Se genera y grafica la curva normal en función de los datos
+from scipy.stats import norm
+x_vals = np.linspace(credit['loan_amnt'].min(), credit['loan_amnt'].max(), 1000)
+normal_ref = norm.pdf(x_vals, loc=credit['loan_amnt'].mean(), scale=credit['loan_amnt'].std())
+plt.plot(x_vals, normal_ref, label='Distribución normal de referencia', linestyle='--')
+
+plt.legend()
+plt.show()
